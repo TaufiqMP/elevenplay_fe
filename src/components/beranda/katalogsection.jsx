@@ -1,4 +1,4 @@
-﻿import { Suspense } from "react";
+import { Suspense } from "react";
 import SectionHeading from "@/components/ui/sectionheading";
 import AccountCard from "@/components/catalog/AccountCard";
 import SkeletonCard from "@/components/catalog/SkeletonCard";
@@ -29,7 +29,7 @@ async function KatalogContent() {
           Belum ada akun yang tersedia saat ini.
         </p>
       ) : (
-        <div className="-mx-4 mt-6 flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 pb-4">
+        <div className="-mx-4 mt-6 flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 pb-4 animate-stagger">
           {accounts.map((item) => (
             <div key={item.id} className="flex h-[384px] w-[78%] shrink-0 snap-start sm:w-[320px]">
               <AccountCard account={item} imageClass="aspect-[2/1]" />
@@ -51,7 +51,7 @@ function KatalogFallback() {
 
       <div
         aria-label="Memuat katalog"
-        className="-mx-4 mt-6 flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 pb-4"
+        className="-mx-4 mt-6 flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 pb-4 animate-stagger"
       >
         {Array.from({ length: 3 }, (_, index) => (
           <div key={index} className="flex h-[384px] w-[78%] shrink-0 snap-start sm:w-[320px]">

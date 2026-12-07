@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -134,7 +134,7 @@ export default function ForumList() {
             Belum ada thread{query || category ? ' yang cocok dengan filter ini' : ''}.
           </p>
         ) : (
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-4 md:grid-cols-2 animate-stagger">
             {result.data.map((thread) => (
               <ThreadCard key={thread.id} thread={thread} />
             ))}

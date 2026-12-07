@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 const btn =
-  "rounded-[5px] border-[1px] border-[#EE6423] bg-[#FF7F00] px-8 py-2 text-center font-bold shadow hover:bg-orange-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white transition-all duration-300 active:scale-95";
+  "rounded-[5px] border-[1px] border-[#EE6423] bg-[#FF7F00] px-8 py-2 text-center font-bold shadow hover:bg-orange-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white transition-all duration-300 active:brightness-95";
 
 export default function Hero() {
   return (

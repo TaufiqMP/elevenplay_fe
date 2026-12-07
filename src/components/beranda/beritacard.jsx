@@ -1,4 +1,6 @@
 ﻿import Link from 'next/link';
+import { RiArrowRightLine, RiCalendarLine, RiNewspaperLine } from '@remixicon/react';
+import { cx } from '@/utils/cx';
 
 const dateFormat = new Intl.DateTimeFormat('id-ID', {
   day: 'numeric',
@@ -28,50 +30,85 @@ export function makeExcerpt(body, maxLength = 140) {
   return `${firstParagraph.slice(0, maxLength).trimEnd()}...`;
 }
 
-function CalendarIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5 shrink-0" aria-hidden="true">
-      <rect x="3" y="5" width="18" height="16" rx="2" />
-      <path d="M16 3v4M8 3v4M3 11h18" />
-    </svg>
-  );
-}
-
 //Kartu berita beranda. Seluruh kartu bisa diklik dan punya efek hover seperti kartu katalog.
 //href kosong berarti mode preview (tanpa link)
 export default function BeritaCard({ imageUrl, category, date, author, title, excerpt, href }) {
-  const cardClass =
-    'group flex h-full flex-col overflow-hidden rounded-md border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:border-orange-300 hover:shadow-card-hover';
+  const cardClass = cx(
+    'group relative flex h-full w-full flex-col overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-card',
+    'transition-all duration-300 hover:-translate-y-1 hover:border-brand-400/80 hover:shadow-card-hover'
+  );
 
   const content = (
     <>
-      <div className="relative aspect-[2/1] overflow-hidden bg-neutral-200">
+      {/* Garis aksen gaming di tepi atas kartu */}
+      <div className="h-1 w-full bg-gradient-to-r from-brand-600 via-brand to-amber-400 opacity-85 transition-opacity duration-300 group-hover:opacity-100" />
+
+      <div className="relative aspect-[2/1] overflow-hidden bg-slate-950">
         {imageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={imageUrl} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+          <img
+            src={imageUrl}
+            alt=""
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
         ) : (
-          <span className="absolute inset-0 grid place-items-center text-sm text-slate-500">Belum ada foto</span>
+          <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 text-slate-400">
+            <RiNewspaperLine className="mb-1 h-8 w-8 text-brand-400/70" aria-hidden="true" />
+            <span className="text-xs font-semibold text-slate-300">Belum ada foto</span>
+          </div>
         )}
+
+        {/* Scrim gelap tipis agar badge kategori selalu kontras */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/65 via-slate-950/10 to-slate-950/25"
+        />
+
         {category && (
-          <span className="absolute left-2 top-2 rounded bg-white px-2 py-0.5 text-xs font-bold text-slate-900">
-            {category}
-          </span>
+          <div className="absolute top-2.5 left-2.5">
+            <span className="inline-block -skew-x-12 rounded-sm border border-brand-400/40 bg-slate-950/85 px-2.5 py-0.5 shadow-sm backdrop-blur-md">
+              <span className="block skew-x-12 text-[11px] font-extrabold tracking-wider text-brand-300 uppercase">
+                {category}
+              </span>
+            </span>
+          </div>
         )}
       </div>
 
-      <div className="flex flex-1 flex-col p-4">
-        <p className="flex items-center gap-1.5 text-xs text-slate-600">
-          <CalendarIcon />
-          {date || 'Belum terbit'}
-          {author && ` • ${author}`}
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
+        <p className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
+          <RiCalendarLine className="h-3.5 w-3.5 shrink-0 text-brand-500" aria-hidden="true" />
+          <span>{date || 'Belum terbit'}</span>
+          {author && <span className="truncate text-slate-400">• {author}</span>}
         </p>
-        <h3 className={`mt-1 text-base font-bold leading-snug transition-colors group-hover:text-orange-600 ${title ? 'text-slate-900' : 'text-slate-400'}`}>
+
+        <h3
+          className={cx(
+            'mt-1.5 line-clamp-2 text-base font-extrabold leading-snug tracking-tight transition-colors duration-150 group-hover:text-brand-600',
+            title ? 'text-slate-900' : 'text-slate-400'
+          )}
+        >
           {title || 'Judul berita'}
         </h3>
-        <p className={`mt-1.5 line-clamp-2 text-sm ${excerpt ? 'text-slate-700' : 'text-slate-400'}`}>
+
+        <p
+          className={cx(
+            'mt-1.5 line-clamp-2 text-sm leading-relaxed',
+            excerpt ? 'text-slate-600' : 'text-slate-400'
+          )}
+        >
           {excerpt || 'Ringkasan isi berita akan tampil di sini.'}
         </p>
-        <span className="mt-auto pt-3 text-xs font-bold text-orange-600">Baca Selengkapnya →</span>
+
+        <div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-3">
+          <span className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-wide text-brand-600 uppercase">
+            <span>Baca Selengkapnya</span>
+            <RiArrowRightLine
+              className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1"
+              aria-hidden="true"
+            />
+          </span>
+        </div>
       </div>
     </>
   );
@@ -79,7 +116,7 @@ export default function BeritaCard({ imageUrl, category, date, author, title, ex
   //Kartu dengan link adalah satu tautan penuh (tidak ada link di dalam link)
   if (href) {
     return (
-      <Link href={href} className={`${cardClass} block`}>
+      <Link href={href} className={cardClass}>
         {content}
       </Link>
     );

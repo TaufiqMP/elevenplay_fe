@@ -23,7 +23,7 @@ export default function KatalogTable({ items, onArchive, busyId }) {
             <th className="px-6 py-4 text-right">Aksi</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-slate-100">
+        <tbody className="divide-y divide-slate-100 animate-stagger">
           {items.map((item) => {
             const status = STATUS[item.status] ?? STATUS.draft;
             const busy = busyId === item.id;

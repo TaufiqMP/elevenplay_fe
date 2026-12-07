@@ -56,7 +56,7 @@ export function ConfirmProvider({ children }) {
 
       {dialog && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm animate-backdrop"
           onMouseDown={() => close(false)}
         >
           <div
@@ -65,7 +65,7 @@ export function ConfirmProvider({ children }) {
             aria-labelledby="confirm-title"
             aria-describedby="confirm-message"
             onMouseDown={(e) => e.stopPropagation()}
-            className="w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl"
+            className="w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl animate-modal"
           >
             <div className="p-6 sm:p-7">
               <div className="flex items-start gap-4">

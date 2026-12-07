@@ -95,13 +95,13 @@ export default function Navbar() {
               <div className="flex items-center gap-2.5">
                 <Link
                   href="/login"
-                  className="rounded-full border border-white/50 bg-white/5 px-5 py-2 text-sm font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-white hover:bg-white/15 active:scale-95"
+                  className="rounded-full border border-white/50 bg-white/5 px-5 py-2 text-sm font-bold text-white transition-all duration-200 hover:brightness-[1.06] hover:border-white hover:bg-white/15 active:brightness-95"
                 >
                   Masuk
                 </Link>
                 <Link
                   href="/register"
-                  className="rounded-full bg-white px-5 py-2 text-sm font-extrabold text-orange-600 shadow-md shadow-orange-900/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-orange-50 hover:shadow-lg active:scale-95"
+                  className="rounded-full bg-white px-5 py-2 text-sm font-extrabold text-orange-600 shadow-md shadow-orange-900/20 transition-all duration-200 hover:brightness-[1.06] hover:bg-orange-50 hover:shadow-lg active:brightness-95"
                 >
                   Daftar
                 </Link>
@@ -140,7 +140,7 @@ export default function Navbar() {
                 className={`relative py-1 text-lg transition-all duration-300 after:absolute after:inset-x-0 after:-bottom-1.5 after:h-[3px] after:rounded-full after:bg-white after:transition-transform after:duration-300 ${
                   active
                     ? 'font-bold text-white after:scale-x-100'
-                    : 'text-white/90 after:scale-x-0 hover:-translate-y-0.5 hover:text-white hover:after:scale-x-100'
+                    : 'text-white/90 after:scale-x-0 hover:brightness-[1.06] hover:text-white hover:after:scale-x-100'
                 }`}
               >
                 {link.name}
@@ -152,7 +152,7 @@ export default function Navbar() {
 
       {/* Menu dropdown (mobile) */}
       {mobileMenuOpen && (
-        <div className="border-t border-white/25 bg-[#FF7F00] px-4 py-4 shadow-inner sm:px-6 md:hidden">
+        <div className="origin-top border-t border-white/25 bg-[#FF7F00] px-4 py-4 shadow-inner sm:px-6 md:hidden animate-pop">
           <nav className="grid gap-1" aria-label="Menu utama">
             {navLinks.map((link) => {
               const active = isCurrentActive(link.path, link.name);
@@ -229,14 +229,14 @@ export default function Navbar() {
                 <Link
                   href="/login"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex min-h-11 items-center justify-center rounded-full border border-white/50 bg-white/5 px-4 py-2.5 text-sm font-bold text-white transition-all duration-200 hover:bg-white/15 active:scale-95"
+                  className="flex min-h-11 items-center justify-center rounded-full border border-white/50 bg-white/5 px-4 py-2.5 text-sm font-bold text-white transition-all duration-200 hover:bg-white/15 active:brightness-95"
                 >
                   Masuk
                 </Link>
                 <Link
                   href="/register"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex min-h-11 items-center justify-center rounded-full bg-white px-4 py-2.5 text-sm font-extrabold text-orange-600 shadow-md shadow-orange-900/20 transition-all duration-200 hover:bg-orange-50 active:scale-95"
+                  className="flex min-h-11 items-center justify-center rounded-full bg-white px-4 py-2.5 text-sm font-extrabold text-orange-600 shadow-md shadow-orange-900/20 transition-all duration-200 hover:bg-orange-50 active:brightness-95"
                 >
                   Daftar
                 </Link>

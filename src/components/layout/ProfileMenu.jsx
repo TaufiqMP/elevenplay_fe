@@ -61,7 +61,7 @@ export default function ProfileMenu({ displayName, email, isAdmin, onLogout }) {
       {open && (
         <div
           role="menu"
-          className="absolute right-0 top-full z-50 mt-3 w-64 overflow-hidden rounded-xl border border-slate-200 bg-white text-slate-800 shadow-xl"
+          className="absolute right-0 top-full z-50 mt-3 w-64 origin-top-right overflow-hidden rounded-xl border border-slate-200 bg-white text-slate-800 shadow-xl animate-pop"
         >
           <div className="flex items-center gap-3 border-b border-slate-100 bg-slate-50 px-4 py-4">
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-orange-500 text-lg font-extrabold text-white">

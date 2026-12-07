@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useState } from 'react';
 import Select from '@/components/ui/select';
@@ -150,7 +150,7 @@ export default function SampahManager() {
             Sampah untuk jenis ini kosong.
           </p>
         ) : (
-          <ul className="divide-y divide-slate-100">
+          <ul className="divide-y divide-slate-100 animate-stagger">
             {items.map((item) => {
               const left = daysLeft(item.archived_at, retentionDays);
               return (

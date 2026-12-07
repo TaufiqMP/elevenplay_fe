@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useState } from 'react';
 import { useConfirm } from '@/components/ui/confirmdialog';
@@ -149,7 +149,7 @@ export default function ForumModeration() {
                     <th className="px-6 py-4 text-right">Aksi</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-slate-100 animate-stagger">
                   {items.map((thread) => (
                     <tr key={thread.id} className="align-middle">
                       <td className="px-6 py-4">

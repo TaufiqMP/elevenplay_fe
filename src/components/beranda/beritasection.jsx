@@ -1,4 +1,4 @@
-﻿import { Suspense } from "react";
+import { Suspense } from "react";
 import SectionHeading from "@/components/ui/sectionheading";
 import BeritaCard, { formatShortDate, makeExcerpt } from "@/components/beranda/beritacard";
 import { getContents } from "@/api/contents";
@@ -28,7 +28,7 @@ async function BeritaContent() {
           Belum ada berita terbaru.
         </p>
       ) : (
-        <div className="-mx-4 mt-6 flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 pb-4">
+        <div className="-mx-4 mt-6 flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 pb-4 animate-stagger">
           {berita.map((item) => (
             <div key={item.id} className="flex h-[384px] w-[78%] shrink-0 snap-start sm:w-[320px]">
               <BeritaCard

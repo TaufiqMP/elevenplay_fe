@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useState } from 'react';
 import Select from '@/components/ui/select';
@@ -102,7 +102,7 @@ export default function ThreadForm({ thread = null }) {
     return <div className="mx-auto max-w-4xl px-4 py-10 text-slate-600" aria-busy="true">Memeriksa login...</div>;
   }
 
-  const btn = 'rounded-lg px-5 py-2 text-sm font-bold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 active:scale-95 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0';
+  const btn = 'rounded-lg px-5 py-2 text-sm font-bold text-white shadow-md transition-all duration-200 hover:brightness-[1.06] active:brightness-95 disabled:cursor-not-allowed disabled:opacity-60';
 
   return (
     <form

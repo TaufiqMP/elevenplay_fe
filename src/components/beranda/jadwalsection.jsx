@@ -1,4 +1,4 @@
-﻿import { Suspense } from "react";
+import { Suspense } from "react";
 import { TiktokIcon } from "@/components/ui/icons";
 import JadwalCard from "@/components/jadwal/jadwalcard";
 import { getSchedules } from "@/api/schedules";
@@ -33,7 +33,7 @@ async function JadwalContent() {
           Belum ada jadwal terbaru.
         </p>
       ) : (
-        <div className="mt-8 grid gap-4 lg:grid-cols-5">
+        <div className="mt-8 grid gap-4 lg:grid-cols-5 animate-stagger">
           {/* Kartu utama */}
           <JadwalCard
             schedule={utama}
@@ -54,7 +54,7 @@ async function JadwalContent() {
 
 function JadwalFallback() {
   return (
-    <div aria-label="Memuat jadwal" className="mt-8 grid gap-4 lg:grid-cols-5">
+    <div aria-label="Memuat jadwal" className="mt-8 grid gap-4 lg:grid-cols-5 animate-stagger">
       <div className="h-40 skeleton-dark rounded-sm lg:col-span-3 lg:row-span-2 lg:h-auto" />
       <div className="h-24 skeleton-dark rounded-sm lg:col-span-2" />
       <div className="h-24 skeleton-dark rounded-sm lg:col-span-2" />

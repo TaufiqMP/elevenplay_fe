@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useState } from 'react';
 import { useConfirm } from '@/components/ui/confirmdialog';
@@ -119,7 +119,7 @@ export default function MyThreads() {
             Belum ada thread di daftar ini.
           </p>
         ) : (
-          <ul className="space-y-4">
+          <ul className="space-y-4 animate-stagger">
             {items.map((thread) => (
               <li key={thread.id} className="rounded-md border border-slate-200 bg-white p-5 shadow-sm">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">

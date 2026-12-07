@@ -112,7 +112,7 @@ export default function Select({ id, value, onChange, className = '', disabled =
           id={`${buttonId}-list`}
           role="listbox"
           aria-labelledby={buttonId}
-          className="absolute left-0 right-0 z-50 mt-2 max-h-72 overflow-auto rounded-xl border border-orange-200 bg-white p-1.5 shadow-xl shadow-orange-500/10"
+          className="absolute left-0 right-0 z-50 mt-2 max-h-72 origin-top overflow-auto rounded-xl border border-orange-200 bg-white p-1.5 shadow-xl shadow-orange-500/10 animate-pop"
         >
           {options.map((option, index) => {
             const isSelected = index === selectedIndex;

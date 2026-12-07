@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -160,7 +160,7 @@ export default function ProfileSettings() {
     return <div className="mx-auto max-w-3xl space-y-4 px-4 py-10" aria-busy="true"><div className="h-40 skeleton rounded" /></div>;
   }
 
-  const btn = 'rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 shadow-md shadow-orange-500/30 px-5 py-2 text-sm font-bold text-white transition-all duration-200 hover:-translate-y-0.5 active:scale-95 hover:from-orange-600 hover:to-amber-600 disabled:cursor-not-allowed disabled:opacity-60';
+  const btn = 'rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 shadow-md shadow-orange-500/30 px-5 py-2 text-sm font-bold text-white transition-all duration-200 hover:brightness-[1.06] active:brightness-95 hover:from-orange-600 hover:to-amber-600 disabled:cursor-not-allowed disabled:opacity-60';
 
   return (
     <div className="mx-auto max-w-3xl space-y-6 px-4 py-8 sm:px-6">
